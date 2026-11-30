@@ -29,6 +29,7 @@
 		<docker.registry>docker.io</docker.registry>
 		<docker.org>k8sgerrit</docker.org>
 		<skip.docker.build>false</skip.docker.build>
+		<debian.image>gcr.io/distroless/java17-debian13</debian.image>
 
 		<test.docker.registry>docker.io</test.docker.registry>
 		<test.docker.org>k8sgerritdev</test.docker.org>
@@ -58,7 +59,7 @@
 									</container>
 									<containerizingMode>packaged</containerizingMode>
 									<from>
-										<image>gcr.io/distroless/java17-debian12</image>
+										<image>${debian.image}</image>
 										<platforms>
 											<platform>
 												<architecture>${platform.architecture}</architecture>
@@ -98,7 +99,7 @@
 									</container>
 									<containerizingMode>packaged</containerizingMode>
 									<from>
-										<image>gcr.io/distroless/java17-debian12</image>
+										<image>${debian.image}</image>
 										<platforms>
 											<platform>
 												<architecture>${platform.architecture}</architecture>
@@ -371,7 +372,7 @@
 							</container>
 							<containerizingMode>packaged</containerizingMode>
 							<from>
-								<image>gcr.io/distroless/java17-debian13</image>
+								<image>${debian.image}</image>
 								<platforms>
 									<platform>
 										<architecture>${platform.architecture}</architecture>
