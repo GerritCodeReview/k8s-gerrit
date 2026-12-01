@@ -19,7 +19,7 @@
 		<flogger.version>0.9</flogger.version>
 		<guice.version>7.0.0</guice.version>
 		<javaoperatorsdk.version>4.9.7</javaoperatorsdk.version>
-		<jetty.version>11.0.25</jetty.version>
+		<jetty.version>12.1.15</jetty.version>
 		<log42.version>2.24.3</log42.version>
 		<lombok.version>1.18.48</lombok.version>
 		<maven.compiler.release>25</maven.compiler.release>
@@ -228,8 +228,8 @@
 			<version>${jetty.version}</version>
 		</dependency>
 		<dependency>
-			<groupId>org.eclipse.jetty</groupId>
-			<artifactId>jetty-servlet</artifactId>
+			<groupId>org.eclipse.jetty.ee11</groupId>
+			<artifactId>jetty-ee11-servlet</artifactId>
 			<version>${jetty.version}</version>
 		</dependency>
 		<dependency>

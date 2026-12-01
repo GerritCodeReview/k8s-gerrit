@@ -18,12 +18,12 @@ import com.google.gerrit.k8s.operator.Constants;
 import com.google.gerrit.k8s.operator.server.AdmissionWebhookServlet;
 import java.io.IOException;
 import java.net.ServerSocket;
+import org.eclipse.jetty.ee11.servlet.ServletContextHandler;
+import org.eclipse.jetty.ee11.servlet.ServletHolder;
 import org.eclipse.jetty.server.Connector;
 import org.eclipse.jetty.server.HttpConnectionFactory;
 import org.eclipse.jetty.server.Server;
 import org.eclipse.jetty.server.ServerConnector;
-import org.eclipse.jetty.servlet.ServletHandler;
-import org.eclipse.jetty.servlet.ServletHolder;
 
 public class TestAdmissionWebhookServer {
   public static final String KEYSTORE_PATH = "/operator/keystore.jks";
@@ -31,7 +31,7 @@ public class TestAdmissionWebhookServer {
   public static final int PORT = findFreePort();
 
   private final Server server = new Server();
-  private final ServletHandler servletHandler = new ServletHandler();
+  private final ServletContextHandler servletHandler = new ServletContextHandler();
 
   public void start() throws Exception {
     HttpConnectionFactory httpConnectionFactory = new HttpConnectionFactory();
@@ -45,7 +45,7 @@ public class TestAdmissionWebhookServer {
   }
 
   public void registerWebhook(AdmissionWebhookServlet webhook) {
-    servletHandler.addServletWithMapping(
+    servletHandler.addServlet(
         new ServletHolder(webhook), "/admission/" + Constants.VERSION + "/" + webhook.getName());
   }
 

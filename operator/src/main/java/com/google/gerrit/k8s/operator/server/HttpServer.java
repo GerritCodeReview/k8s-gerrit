@@ -17,6 +17,8 @@ package com.google.gerrit.k8s.operator.server;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import java.util.Set;
+import org.eclipse.jetty.ee11.servlet.ServletContextHandler;
+import org.eclipse.jetty.ee11.servlet.ServletHolder;
 import org.eclipse.jetty.server.Connector;
 import org.eclipse.jetty.server.CustomRequestLog;
 import org.eclipse.jetty.server.HttpConfiguration;
@@ -24,8 +26,6 @@ import org.eclipse.jetty.server.HttpConnectionFactory;
 import org.eclipse.jetty.server.SecureRequestCustomizer;
 import org.eclipse.jetty.server.Server;
 import org.eclipse.jetty.server.ServerConnector;
-import org.eclipse.jetty.servlet.ServletHandler;
-import org.eclipse.jetty.servlet.ServletHolder;
 import org.eclipse.jetty.util.ssl.SslContextFactory;
 
 @Singleton
@@ -61,11 +61,11 @@ public class HttpServer {
     connector.setPort(PORT);
     server.setConnectors(new Connector[] {connector});
 
-    ServletHandler servletHandler = new ServletHandler();
+    ServletContextHandler servletHandler = new ServletContextHandler();
     for (AdmissionWebhookServlet servlet : admissionWebhookServlets) {
-      servletHandler.addServletWithMapping(new ServletHolder(servlet), servlet.getURI());
+      servletHandler.addServlet(new ServletHolder(servlet), servlet.getURI());
     }
-    servletHandler.addServletWithMapping(HealthcheckServlet.class, "/health");
+    servletHandler.addServlet(HealthcheckServlet.class, "/health");
     server.setHandler(servletHandler);
     server.setRequestLog(new CustomRequestLog());
 
