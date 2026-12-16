@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4ea980f_a38b3f36",
+        "filename": "crd/current/gerritclusters.gerritoperator.google.com-v1.yml",
+        "patchSetId": 7
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1144862
+      },
+      "writtenOn": "2026-12-16T14:39:50Z",
+      "side": 1,
+      "message": "does this not require version update? (same for remaining changed ymls)",
+      "revId": "41eff57631119b56ce48e77d3eccfeac7fbbf93c",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    }
+  ]
+}
