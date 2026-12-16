@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e2c8b31_b287f3fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1144862
+      },
+      "writtenOn": "2026-12-16T14:32:47Z",
+      "side": 1,
+      "message": "Ping for this series review (will slightly affect opensearch setup)",
+      "revId": "7bf14a748f7d878ef2768e81a80b258021ec4b83",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    }
+  ]
+}
